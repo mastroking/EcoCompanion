@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoCompanion - Premi</title>
+  <link rel="stylesheet" href="/CSS/styles.css">
+</head>
+<body>
+  <main>
+    <h1>Premi reali</h1>
+    <p>Scambia i tuoi punti ecologici con premi veri.</p>
+    <div id="premi"></div>
+    <p id="messaggio"></p>
+  </main>
+  <script>
+    const token = localStorage.getItem('jwtToken');
+    async function caricaPremi() {
+      const res = await fetch('/api/premi', {
+        headers: token ? { 'Authorization': 'Bearer ' + token } : {}
+      });
+      const premi = await res.json();
+      const box = document.getElementById('premi');
+      box.innerHTML = '';
+      premi.forEach(p => {
+        const card = document.createElement('section');
+        card.innerHTML = '<h2></h2><p class="desc"></p><p><strong></strong> punti - disponibili: <span></span></p>';
+        card.querySelector('h2').textContent = p.nome;
+        card.querySelector('.desc').textContent = p.descrizione || '';
+        card.querySelector('strong').textContent = p.costoPunti;
+        card.querySelector('span').textContent = p.disponibilita;
+        const btn = document.createElement('button');
+        btn.textContent = 'Riscatta';
+        btn.onclick = () => riscatta(p.id);
+        card.appendChild(btn);
+        box.appendChild(card);
+      });
+    }
+    async function riscatta(id) {
+      const res = await fetch('/api/premi/' + id + '/riscatta', {
+        method: 'POST',
+        headers: token ? { 'Authorization': 'Bearer ' + token } : {}
+      });
+      const data = await res.json();
+      document.getElementById('messaggio').textContent = res.ok
+        ? 'Premio riscattato: ' + data.premio + ' (' + data.puntiSpesi + ' punti)'
+        : (data.message || 'Riscatto non riuscito');
+      if (res.ok) caricaPremi();
+    }
+    caricaPremi();
+  </script>
+</body>
+</html>
