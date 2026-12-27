@@ -26,12 +26,14 @@ Le credenziali non sono nel codice: vanno passate come variabili d'ambiente.
 | `DB_USERNAME` | Utente del database | `EcoUser` |
 | `DB_PASSWORD` | Password del database | — |
 | `SPRING_SECURITY_USER_PASSWORD` | Password dell'utente Spring Security `admin` | — |
+| `JWT_SECRET` | Chiave Base64 (almeno 256 bit) per firmare i token JWT | — |
 
 Esempio (PowerShell):
 
 ```powershell
 $env:DB_PASSWORD = "la-tua-password"
 $env:SPRING_SECURITY_USER_PASSWORD = "la-tua-password"
+$env:JWT_SECRET = "chiave-base64-di-almeno-256-bit"
 ```
 
 Esempio (bash):
@@ -39,6 +41,7 @@ Esempio (bash):
 ```bash
 export DB_PASSWORD="la-tua-password"
 export SPRING_SECURITY_USER_PASSWORD="la-tua-password"
+export JWT_SECRET="chiave-base64-di-almeno-256-bit"
 ```
 
 ## Avvio
