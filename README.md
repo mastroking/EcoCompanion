@@ -1,6 +1,25 @@
 # EcoCompanion
 
-Applicazione web Spring Boot per la registrazione degli utenti e il tracciamento dei dati sull'inquinamento.
+Applicazione web Spring Boot che premia chi riduce il proprio inquinamento.
+
+## Obiettivo
+
+EcoCompanion aiuta le persone a migliorare il proprio impatto ambientale:
+quando un nuovo rilevamento (CO2, consumo energetico, rifiuti) migliora
+rispetto al precedente, l'utente guadagna **punti ecologici** in proporzione
+alla riduzione ottenuta. I punti accumulati possono poi essere **scambiati
+con premi reali** dal catalogo, tramite riscatto.
+
+## Come funzionano i punti
+
+- Ogni rilevamento viene confrontato con il precedente dello stesso utente.
+- Per ogni voce migliorata si guadagna 1 punto ogni 1% di riduzione,
+  fino a 100 punti per voce (CO2, energia, rifiuti).
+- I punti si accumulano sul profilo utente (`puntiEcologici`).
+- Dal catalogo premi (`GET /api/premi`) si riscatta un premio con
+  `POST /api/premi/{id}/riscatta`: i punti vengono scalati, la
+  disponibilità diminuisce e il riscatto resta registrato in attesa
+  di consegna. I propri riscatti si vedono con `GET /api/premi/miei-riscatti`.
 
 ## Tecnologie
 
