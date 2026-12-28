@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "archify": {
+      "source": {
+        "source": "github",
+        "repo": "tt-a1i/archify"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "archify@archify": true
+  }
+}
