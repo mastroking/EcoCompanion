@@ -1,4 +1,13 @@
-CREATE LOGIN EcoUser WITH PASSWORD = 'StrongPassword123!';
-USE EcoCompanionDB;
-CREATE USER EcoUser FOR LOGIN EcoUser;
-EXEC sp_addrolemember 'db_owner', 'EcoUser';
+-- Creazione utente applicativo SQL Server (da eseguire a mano come sysadmin,
+-- una tantum). La password NON va scritta in questo file: sostituire il
+-- placeholder qui sotto in locale, oppure usare una variabile sqlcmd.
+--
+-- Esempio con sqlcmd:  sqlcmd -v EcoPassword="<password-scelta-da-te>" -i create-user-ecouser.sql
+--
+-- CREATE LOGIN [EcoUser] WITH PASSWORD = N'$(EcoPassword)';
+-- USE [EcoCompanionDB];
+-- CREATE USER [EcoUser] FOR LOGIN [EcoUser];
+-- ALTER ROLE [db_datareader] ADD MEMBER [EcoUser];
+-- ALTER ROLE [db_datawriter] ADD MEMBER [EcoUser];
+-- -- Solo se Flyway deve creare/modificare lo schema con questo utente:
+-- -- ALTER ROLE [db_ddladmin] ADD MEMBER [EcoUser];

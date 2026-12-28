@@ -1,0 +1,25 @@
+# Profilo dev: H2 su file, schema generato da Hibernate, seed demo.
+# Avvio: SPRING_PROFILES_ACTIVE=dev (serve comunque JWT_SECRET).
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:h2:file:./data/ecocompanion;DB_CLOSE_DELAY=-1}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  flyway:
+    enabled: false
+  h2:
+    console:
+      enabled: false
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+logging:
+  level:
+    com.example.EcoCompanion: DEBUG

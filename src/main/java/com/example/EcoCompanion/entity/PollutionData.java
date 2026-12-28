@@ -1,118 +1,135 @@
 package com.example.EcoCompanion.entity;
 
-import com.example.EcoCompanion.model.Utente; // Importa la tua entità Utente
-import jakarta.persistence.*;
-
+import com.example.EcoCompanion.model.Utente;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 import java.math.BigInteger;
 import java.time.LocalDateTime;
 
+/** Singolo rilevamento di inquinamento inserito dall'utente (CO2 kg, energia kWh, rifiuti kg). */
 @Entity
-@Table(name = "pollution_data") // Aggiunto per mappare esplicitamente il nome della tabella nel DB
+@Table(name = "pollution_data")
 public class PollutionData {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY) // Molti record di PollutionData per un Utente
-    @JoinColumn(name = "user_id", nullable = false) // Colonna della chiave esterna nel DB
-    private Utente utente; // Relazione con l'utente
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "user_id", nullable = false)
+  private Utente utente;
 
-    @Column(nullable = false) // Assicurati che il timestamp non sia nullo
-    private LocalDateTime timestamp;  // Per tracciare quando i dati sono stati inseriti
+  @Column(nullable = false)
+  private LocalDateTime timestamp;
 
-    @Column(name = "co2_emissions") // Mappa al nome della colonna nel DB se diverso
-    private BigInteger co2Emissions; // Emissioni di CO2 (kg)
+  @Column(name = "co2_emissions")
+  private BigInteger co2Emissions;
 
-    @Column(name = "energy_consumption") // Mappa al nome della colonna nel DB se diverso
-    private BigInteger energyConsumption; // Consumo energetico (kWh)
+  @Column(name = "energy_consumption")
+  private BigInteger energyConsumption;
 
-    @Column(name = "waste_produced") // Mappa al nome della colonna nel DB se diverso
-    private BigInteger wasteProduced; // Rifiuti prodotti (kg)
+  @Column(name = "waste_produced")
+  private BigInteger wasteProduced;
 
-    // Costruttore vuoto (richiesto da JPA)
-    public PollutionData() {}
+  public PollutionData() {}
 
-    // Costruttore con tutti i campi (come fornito dall'utente)
-    public PollutionData(Long id, Utente utente, LocalDateTime timestamp, BigInteger co2Emissions, BigInteger energyConsumption, BigInteger wasteProduced) {
-        this.id = id;
-        this.utente = utente;
-        this.timestamp = timestamp;
-        this.co2Emissions = co2Emissions;
-        this.energyConsumption = energyConsumption;
-        this.wasteProduced = wasteProduced;
-    }
+  public PollutionData(
+      Long id,
+      Utente utente,
+      LocalDateTime timestamp,
+      BigInteger co2Emissions,
+      BigInteger energyConsumption,
+      BigInteger wasteProduced) {
+    this.id = id;
+    this.utente = utente;
+    this.timestamp = timestamp;
+    this.co2Emissions = co2Emissions;
+    this.energyConsumption = energyConsumption;
+    this.wasteProduced = wasteProduced;
+  }
 
-    // Costruttore senza ID per la creazione di nuovi record (più comune)
-    public PollutionData(Utente utente, LocalDateTime timestamp, BigInteger co2Emissions, BigInteger energyConsumption, BigInteger wasteProduced) {
-        this.utente = utente;
-        this.timestamp = timestamp;
-        this.co2Emissions = co2Emissions;
-        this.energyConsumption = energyConsumption;
-        this.wasteProduced = wasteProduced;
-    }
+  public PollutionData(
+      Utente utente,
+      LocalDateTime timestamp,
+      BigInteger co2Emissions,
+      BigInteger energyConsumption,
+      BigInteger wasteProduced) {
+    this.utente = utente;
+    this.timestamp = timestamp;
+    this.co2Emissions = co2Emissions;
+    this.energyConsumption = energyConsumption;
+    this.wasteProduced = wasteProduced;
+  }
 
+  public Long getId() {
+    return id;
+  }
 
-    // --- Getter e Setter ---
+  public void setId(Long id) {
+    this.id = id;
+  }
 
-    public Long getId() {
-        return id;
-    }
+  public Utente getUtente() {
+    return utente;
+  }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+  public void setUtente(Utente utente) {
+    this.utente = utente;
+  }
 
-    // Corretto il nome del getter/setter per la relazione 'utente'
-    public Utente getUtente() {
-        return utente;
-    }
+  public LocalDateTime getTimestamp() {
+    return timestamp;
+  }
 
-    public void setUtente(Utente utente) {
-        this.utente = utente;
-    }
+  public void setTimestamp(LocalDateTime timestamp) {
+    this.timestamp = timestamp;
+  }
 
-    public LocalDateTime getTimestamp() {
-        return timestamp;
-    }
+  public BigInteger getCo2Emissions() {
+    return co2Emissions;
+  }
 
-    public void setTimestamp(LocalDateTime timestamp) {
-        this.timestamp = timestamp;
-    }
+  public void setCo2Emissions(BigInteger co2Emissions) {
+    this.co2Emissions = co2Emissions;
+  }
 
-    public BigInteger getCo2Emissions() {
-        return co2Emissions;
-    }
+  public BigInteger getEnergyConsumption() {
+    return energyConsumption;
+  }
 
-    public void setCo2Emissions(BigInteger co2Emissions) {
-        this.co2Emissions = co2Emissions;
-    }
+  public void setEnergyConsumption(BigInteger energyConsumption) {
+    this.energyConsumption = energyConsumption;
+  }
 
-    public BigInteger getEnergyConsumption() {
-        return energyConsumption;
-    }
+  public BigInteger getWasteProduced() {
+    return wasteProduced;
+  }
 
-    public void setEnergyConsumption(BigInteger energyConsumption) {
-        this.energyConsumption = energyConsumption;
-    }
+  public void setWasteProduced(BigInteger wasteProduced) {
+    this.wasteProduced = wasteProduced;
+  }
 
-    public BigInteger getWasteProduced() {
-        return wasteProduced;
-    }
-
-    public void setWasteProduced(BigInteger wasteProduced) {
-        this.wasteProduced = wasteProduced;
-    }
-
-    @Override
-    public String toString() {
-        return "PollutionData{" +
-                "id=" + id +
-                ", utenteId=" + (utente != null ? utente.getId() : "null") + // Evita loop infiniti
-                ", timestamp=" + timestamp +
-                ", co2Emissions=" + co2Emissions +
-                ", energyConsumption=" + energyConsumption +
-                ", wasteProduced=" + wasteProduced +
-                '}';
-    }
+  @Override
+  public String toString() {
+    return "PollutionData{id="
+        + id
+        + ", utenteId="
+        + (utente != null ? utente.getId() : "null")
+        + ", timestamp="
+        + timestamp
+        + ", co2Emissions="
+        + co2Emissions
+        + ", energyConsumption="
+        + energyConsumption
+        + ", wasteProduced="
+        + wasteProduced
+        + '}';
+  }
 }
