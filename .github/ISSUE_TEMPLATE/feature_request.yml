@@ -1,0 +1,39 @@
+name: Proposta di funzionalita'
+description: Un'idea per migliorare EcoCompanion
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Che problema risolve
+      description: Il bisogno o la difficolta' attuale, dal punto di vista di chi usa l'app.
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Proposta
+      description: Come dovrebbe funzionare, in concreto.
+    validations:
+      required: true
+  - type: textarea
+    id: alternative
+    attributes:
+      label: Alternative considerate
+      description: Altre soluzioni valutate e perche' scartate (facoltativo).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Punti e inquinamento
+        - Premi e riscatti
+        - Frontend e UX
+        - API e backend
+        - Sicurezza e autenticazione
+        - DevOps e deploy
+        - Documentazione
+        - Altro
+    validations:
+      required: true

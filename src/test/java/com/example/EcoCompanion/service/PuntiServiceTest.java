@@ -1,22 +1,22 @@
 package com.example.EcoCompanion.service;
 
 import com.example.EcoCompanion.entity.PollutionData;
+import com.example.EcoCompanion.support.TestFixtures;
 import org.junit.jupiter.api.Test;
 
-import java.math.BigInteger;
+import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class PuntiServiceTest {
 
-    private final PuntiService service = new PuntiService();
+    // Costruzione tollerante: il costruttore puo' diventare
+    // PuntiService(EcoProperties) senza rompere questo test.
+    private final PuntiService service = TestFixtures.puntiService();
 
     private PollutionData data(long co2, long energy, long waste) {
-        PollutionData d = new PollutionData();
-        d.setCo2Emissions(BigInteger.valueOf(co2));
-        d.setEnergyConsumption(BigInteger.valueOf(energy));
-        d.setWasteProduced(BigInteger.valueOf(waste));
-        return d;
+        return TestFixtures.rilevamento(co2, energy, waste, LocalDateTime.now());
     }
 
     @Test
@@ -33,5 +33,13 @@ class PuntiServiceTest {
     @Test
     void firstRecordEarnsNothing() {
         assertEquals(0, service.calcolaPunti(null, data(90, 80, 40)));
+    }
+
+    @Test
+    void fullReductionIsCappedPerItem() {
+        // Riduzione totale su tutte le voci: mai piu' di 100 punti a voce
+        // (tetto configurabile con EcoProperties: il totale resta <= 300).
+        int punti = service.calcolaPunti(data(100, 100, 100), data(0, 0, 0));
+        assertTrue(punti > 0 && punti <= 300, "punti fuori range: " + punti);
     }
 }

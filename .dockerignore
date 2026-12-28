@@ -1,0 +1,20 @@
+# Non serve nell'immagine e rallenterebbe il build context.
+.git
+.github
+.claude
+.idea
+.vscode
+target
+*.iml
+*.log
+.env
+.env.*
+!.env.example
+docs
+scripts
+README.md
+CHANGELOG.md
+CONTRIBUTING.md
+AVANZAMENTO-100.md
+docker-compose.yml
+Dockerfile

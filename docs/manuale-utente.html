@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Manuale utente — EcoCompanion</title>
+<style>
+  body { font-family: Georgia, "Times New Roman", serif; max-width: 44rem;
+         margin: 2.5rem auto; padding: 0 1.25rem; line-height: 1.55; color: #1a1a1a; }
+  h1, h2 { font-family: Helvetica, Arial, sans-serif; color: #166534; }
+  h1 { border-bottom: 3px solid #166534; padding-bottom: .4rem; }
+  h2 { margin-top: 2rem; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+  th, td { border: 1px solid #bbb; padding: .45rem .6rem; text-align: left; }
+  th { background: #f0fdf4; }
+  .nota { color: #555; font-size: .92rem; }
+  @media print {
+    body { margin: 0; max-width: none; }
+    h2 { page-break-after: avoid; }
+    table { page-break-inside: avoid; }
+  }
+  @page { margin: 2.2cm; }
+</style>
+</head>
+<body>
+<h1>Manuale utente — EcoCompanion</h1>
+<p class="nota">Versione 0.1.0 — dicembre 2026. Versione stampabile di
+<code>MANUALE-UTENTE.md</code>: dal browser usa “Stampa → Salva come PDF”.</p>
+
+<h2>Che cos'è EcoCompanion</h2>
+<p>EcoCompanion ti premia quando riduci il tuo impatto ambientale. Registri
+periodicamente tre valori — emissioni di CO2, consumo di energia e rifiuti
+prodotti — e ogni volta che un valore migliora rispetto alla volta
+precedente guadagni <strong>punti ecologici</strong>. I punti si scambiano
+con <strong>premi reali</strong> dal catalogo, oppure si donano a cause
+ambientali.</p>
+
+<h2>Registrazione e accesso</h2>
+<ol>
+  <li>Apri la pagina di registrazione e compila nome, cognome, data di
+      nascita, codice fiscale, email, username e password (almeno 8 caratteri).</li>
+  <li>Se è attiva la verifica email, conferma dall'indirizzo che hai indicato.</li>
+  <li>Accedi con username e password. Con <strong>Logout</strong> chiudi la
+      sessione subito e in modo sicuro.</li>
+  <li>Password dimenticata? Usa “Recupero password” dalla pagina di login.</li>
+</ol>
+
+<h2>Registrare un rilevamento</h2>
+<p>Dalla pagina dei rilevamenti inserisci CO2 (kg), energia consumata (kWh)
+e rifiuti prodotti (kg). Il primo rilevamento fa da base e non assegna
+punti. Dai successivi: <strong>1 punto ogni 1% di riduzione</strong> su
+ciascuna voce, fino a 100 punti per voce. Esempio: CO2 da 100 a 90 kg
+(−10%) ed energia da 100 a 80 kWh (−20%) = <strong>30 punti</strong>.</p>
+<ul>
+  <li>C'è un <strong>tetto giornaliero</strong> ai punti, per evitare abusi.</li>
+  <li>Rilevamenti in <strong>giorni consecutivi</strong> danno un bonus (streak).</li>
+  <li>Con i punti totali sali di <strong>livello</strong>: Bronzo, Argento, Oro.</li>
+  <li>I punti <strong>scadono dopo 12 mesi</strong>, con avviso prima della scadenza.</li>
+</ul>
+
+<h2>Saldo, storico e classifica</h2>
+<ul>
+  <li><strong>Saldo</strong>: punti disponibili, livello e streak attuale.</li>
+  <li><strong>Storico</strong>: ogni movimento con data e motivo.</li>
+  <li><strong>Classifica</strong>: i migliori utenti, con la tua posizione evidenziata.</li>
+</ul>
+
+<h2>Premi e riscatti</h2>
+<ol>
+  <li>Apri il <strong>catalogo premi</strong>: categoria, partner, costo e disponibilità.</li>
+  <li>Riscatta un premio singolo oppure usa il <strong>carrello</strong> per più premi.</li>
+  <li>Saldo insufficiente o premio esaurito: operazione rifiutata senza scalare punti.</li>
+  <li>A conferma ricevi un <strong>codice con QR</strong>; lo stato è in
+      <strong>I miei riscatti</strong>.</li>
+  <li>In alternativa, <strong>dona i punti</strong> a una causa ambientale.</li>
+</ol>
+
+<h2>Profilo e preferenze</h2>
+<p>Nella pagina profilo trovi saldo, livello, storico, riscatti e
+impostazioni. Tema chiaro/scuro e lingua dove disponibili.</p>
+
+<h2>Problemi frequenti</h2>
+<table>
+  <tr><th>Problema</th><th>Cosa fare</th></tr>
+  <tr><td>“Punti insufficienti”</td><td>Controlla saldo e costo; registra nuovi rilevamenti</td></tr>
+  <tr><td>“Premio non disponibile”</td><td>Stock esaurito: riprova più tardi o cambia premio</td></tr>
+  <tr><td>Sessione scaduta</td><td>Accedi di nuovo; se succede spesso, segnala il bug</td></tr>
+  <tr><td>Email non ricevuta</td><td>Controlla spam e indirizzo, poi riprova</td></tr>
+</table>
+
+<h2>Privacy in breve</h2>
+<p>I rilevamenti servono a calcolare punti e statistiche personali. Nella
+classifica compaiono solo username e punti; i confronti con gli altri
+utenti sono aggregati e anonimi.</p>
+</body>
+</html>

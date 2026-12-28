@@ -1,0 +1,41 @@
+name: Segnalazione bug
+description: Qualcosa non funziona come dovrebbe
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: descrizione
+    attributes:
+      label: Cosa succede
+      description: Descrivi il problema in modo chiaro.
+    validations:
+      required: true
+  - type: textarea
+    id: riproduzione
+    attributes:
+      label: Come riprodurlo
+      description: Passi per riprodurre il bug (pagina, endpoint, dati inseriti).
+      placeholder: |
+        1. Apro /premi.html
+        2. Clicco "Riscatta"
+        3. Vedo ...
+    validations:
+      required: true
+  - type: textarea
+    id: atteso
+    attributes:
+      label: Comportamento atteso
+    validations:
+      required: true
+  - type: input
+    id: ambiente
+    attributes:
+      label: Ambiente
+      description: Versione EcoCompanion, profilo (dev/prod/staging), browser o client.
+      placeholder: "0.1.0, dev (H2), Chrome"
+  - type: textarea
+    id: log
+    attributes:
+      label: Log o messaggi di errore
+      description: Incolla l'errore, senza password o token.
+      render: text

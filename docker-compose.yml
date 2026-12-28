@@ -1,0 +1,65 @@
+# EcoCompanion — app + SQL Server (voce 71)
+#
+# Uso:
+#   cp .env.example .env   # poi compila i valori veri in .env (mai committarlo)
+#   docker compose up --build
+#
+# Le variabili qui sotto sono placeholder: i valori veri arrivano da .env
+# o dall'ambiente. Nessun segreto in questo file.
+name: ecocompanion
+
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${DB_PASSWORD:?Imposta DB_PASSWORD in .env}"
+      MSSQL_PID: "Express"
+    ports:
+      # Solo per debug locale; in produzione non esporre la porta del DB.
+      - "127.0.0.1:1433:1433"
+    volumes:
+      - sqldata:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  # Crea il database EcoCompanionDB se non esiste (Flyway crea poi lo schema).
+  db-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      MSSQL_SA_PASSWORD: "${DB_PASSWORD:?Imposta DB_PASSWORD in .env}"
+    entrypoint: >
+      /bin/bash -c "/opt/mssql-tools18/bin/sqlcmd -S db -U sa -P \"$$MSSQL_SA_PASSWORD\" -C
+      -Q \"IF DB_ID('EcoCompanionDB') IS NULL CREATE DATABASE EcoCompanionDB;\""
+
+  app:
+    build: .
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    environment:
+      SPRING_PROFILES_ACTIVE: "${SPRING_PROFILES_ACTIVE:-prod}"
+      DB_URL: "jdbc:sqlserver://db:1433;databaseName=EcoCompanionDB;encrypt=false;trustServerCertificate=true"
+      DB_USERNAME: "${DB_USERNAME:-sa}"
+      DB_PASSWORD: "${DB_PASSWORD:?Imposta DB_PASSWORD in .env}"
+      SPRING_SECURITY_USER_PASSWORD: "${SPRING_SECURITY_USER_PASSWORD:?Imposta SPRING_SECURITY_USER_PASSWORD in .env}"
+      JWT_SECRET: "${JWT_SECRET:?Imposta JWT_SECRET in .env (Base64, almeno 256 bit)}"
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:8080/actuator/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+
+volumes:
+  sqldata:
