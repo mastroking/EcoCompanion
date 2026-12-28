@@ -4,12 +4,14 @@ document.getElementById('login-form').addEventListener('submit', function (event
     const username = document.getElementById('username').value;
     const password = document.getElementById('password').value;
 
-    fetch('/api/login', {
+    // L'endpoint reale e' /api/auth/login e riceve username/password
+    // come parametri form, rispondendo con il token JWT in testo semplice.
+    fetch('/api/auth/login', {
         method: 'POST',
         headers: {
-            'Content-Type': 'application/json'
+            'Content-Type': 'application/x-www-form-urlencoded'
         },
-        body: JSON.stringify({ username, password })
+        body: new URLSearchParams({ username, password })
     })
         .then(response => {
             if (!response.ok) {
@@ -18,12 +20,12 @@ document.getElementById('login-form').addEventListener('submit', function (event
                     throw new Error(err);
                 });
             }
-            return response.json();
+            return response.text();
         })
-        .then(data => {
-            alert('Login successful!');
-            localStorage.setItem('token', data.token); // Salva il token nel localStorage
-            window.location.href = '/PollutionTracker'; // Reindirizza alla dashboard
+        .then(token => {
+            localStorage.setItem('token', token);
+            localStorage.setItem('jwtToken', token);
+            window.location.href = '/premi.html';
         })
         .catch(error => console.error('Error:', error));
 });

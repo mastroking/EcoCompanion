@@ -13,6 +13,10 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import com.example.EcoCompanion.repository.UtenteRepository;
 
 @Configuration
 @EnableWebSecurity
@@ -33,12 +37,18 @@ public class SecurityConfig {
                                 "/swagger-ui/**",
                                 "/swagger-ui.html",
                                 "/Register.html",
+                                "/premi.html",
                                 "/favicon.ico",
+                                "/CSS/**",
                                 "/css/**",
                                 "/js/**",
                                 "/images/**",
-                                "/**"
+                                "/templates/**",
+                                "/",
+                                "/login",
+                                "/register"
                         ).permitAll()
+                        .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/premi", "/api/punti/classifica").permitAll()
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -47,6 +57,18 @@ public class SecurityConfig {
         return http.build();
     }
 
+
+    // Gli utenti registrati (tabella Utente, password con hash BCrypt)
+    // sono quelli che possono fare login e accumulare/riscattare punti.
+    @Bean
+    public UserDetailsService userDetailsService(UtenteRepository utenteRepository) {
+        return username -> utenteRepository.findByUsername(username)
+                .map(u -> User.withUsername(u.getUsername())
+                        .password(u.getPasswordHash())
+                        .roles("USER")
+                        .build())
+                .orElseThrow(() -> new UsernameNotFoundException("Utente non trovato: " + username));
+    }
 
     @Bean
     public PasswordEncoder passwordEncoder() {

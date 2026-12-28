@@ -10,44 +10,127 @@
   <main>
     <h1>Premi reali</h1>
     <p>Scambia i tuoi punti ecologici con premi veri.</p>
+    <p id="saldo">Saldo punti: …</p>
     <div id="premi"></div>
     <p id="messaggio"></p>
+
+    <h2>I miei riscatti</h2>
+    <ul id="miei-riscatti"></ul>
+
+    <h2>Storico punti</h2>
+    <ul id="storico"></ul>
+
+    <h2>Classifica</h2>
+    <ol id="classifica"></ol>
   </main>
   <script>
-    const token = localStorage.getItem('jwtToken');
+    const token = localStorage.getItem('jwtToken') || localStorage.getItem('token');
+    const headers = token ? { 'Authorization': 'Bearer ' + token } : {};
+    let saldo = null;
+
+    async function caricaSaldo() {
+      const el = document.getElementById('saldo');
+      if (!token) {
+        el.innerHTML = 'Per riscattare i premi devi prima <a href="/templates/login.html">fare login</a>.';
+        return;
+      }
+      const res = await fetch('/api/punti/saldo', { headers });
+      if (!res.ok) {
+        el.innerHTML = 'Sessione non valida: <a href="/templates/login.html">rifai login</a>.';
+        return;
+      }
+      const data = await res.json();
+      saldo = data.punti;
+      el.textContent = 'Saldo punti: ' + saldo + ' (livello ' + data.livello + ')';
+    }
+
     async function caricaPremi() {
-      const res = await fetch('/api/premi', {
-        headers: token ? { 'Authorization': 'Bearer ' + token } : {}
-      });
+      const res = await fetch('/api/premi', { headers });
       const premi = await res.json();
       const box = document.getElementById('premi');
       box.innerHTML = '';
       premi.forEach(p => {
         const card = document.createElement('section');
-        card.innerHTML = '<h2></h2><p class="desc"></p><p><strong></strong> punti - disponibili: <span></span></p>';
-        card.querySelector('h2').textContent = p.nome;
+        card.innerHTML = '<h3></h3><p class="desc"></p><p><strong></strong> punti - disponibili: <span></span></p>';
+        card.querySelector('h3').textContent = p.nome;
         card.querySelector('.desc').textContent = p.descrizione || '';
         card.querySelector('strong').textContent = p.costoPunti;
         card.querySelector('span').textContent = p.disponibilita;
         const btn = document.createElement('button');
-        btn.textContent = 'Riscatta';
-        btn.onclick = () => riscatta(p.id);
+        if (!token) {
+          btn.textContent = 'Accedi per riscattare';
+          btn.onclick = () => { window.location.href = '/templates/login.html'; };
+        } else if (saldo !== null && saldo < p.costoPunti) {
+          btn.textContent = 'Punti insufficienti';
+          btn.disabled = true;
+        } else {
+          btn.textContent = 'Riscatta';
+          btn.onclick = () => riscatta(p.id);
+        }
         card.appendChild(btn);
         box.appendChild(card);
       });
     }
+
     async function riscatta(id) {
       const res = await fetch('/api/premi/' + id + '/riscatta', {
         method: 'POST',
-        headers: token ? { 'Authorization': 'Bearer ' + token } : {}
+        headers
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       document.getElementById('messaggio').textContent = res.ok
         ? 'Premio riscattato: ' + data.premio + ' (' + data.puntiSpesi + ' punti)'
         : (data.message || 'Riscatto non riuscito');
-      if (res.ok) caricaPremi();
+      if (res.ok) aggiorna();
     }
-    caricaPremi();
+
+    function riempiLista(id, righe, vuoto) {
+      const ul = document.getElementById(id);
+      ul.innerHTML = '';
+      if (!righe.length) {
+        const li = document.createElement('li');
+        li.textContent = vuoto;
+        ul.appendChild(li);
+        return;
+      }
+      righe.forEach(testo => {
+        const li = document.createElement('li');
+        li.textContent = testo;
+        ul.appendChild(li);
+      });
+    }
+
+    async function caricaMieiRiscatti() {
+      if (!token) return riempiLista('miei-riscatti', [], 'Accedi per vedere i tuoi riscatti.');
+      const res = await fetch('/api/premi/miei-riscatti', { headers });
+      const riscatti = res.ok ? await res.json() : [];
+      riempiLista('miei-riscatti',
+        riscatti.map(r => r.premio + ' — ' + r.puntiSpesi + ' punti — ' + r.stato),
+        'Nessun riscatto ancora.');
+    }
+
+    async function caricaStorico() {
+      if (!token) return riempiLista('storico', [], 'Accedi per vedere lo storico.');
+      const res = await fetch('/api/punti/storico', { headers });
+      const movimenti = res.ok ? await res.json() : [];
+      riempiLista('storico',
+        movimenti.map(m => (m.punti > 0 ? '+' : '') + m.punti + ' punti — ' + m.descrizione),
+        'Nessun movimento ancora: registra un rilevamento migliorato per guadagnare punti.');
+    }
+
+    async function caricaClassifica() {
+      const res = await fetch('/api/punti/classifica', { headers });
+      const classifica = res.ok ? await res.json() : [];
+      riempiLista('classifica',
+        classifica.map(c => c.username + ' — ' + c.punti + ' punti (livello ' + c.livello + ')'),
+        'Classifica vuota.');
+    }
+
+    async function aggiorna() {
+      await caricaSaldo();
+      await Promise.all([caricaPremi(), caricaMieiRiscatti(), caricaStorico(), caricaClassifica()]);
+    }
+    aggiorna();
   </script>
 </body>
 </html>

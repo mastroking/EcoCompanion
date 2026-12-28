@@ -20,6 +20,12 @@ con premi reali** dal catalogo, tramite riscatto.
   `POST /api/premi/{id}/riscatta`: i punti vengono scalati, la
   disponibilità diminuisce e il riscatto resta registrato in attesa
   di consegna. I propri riscatti si vedono con `GET /api/premi/miei-riscatti`.
+- Saldo, storico movimenti e classifica: `GET /api/punti/saldo`,
+  `GET /api/punti/storico` (guadagni dai rilevamenti e riscatti) e
+  `GET /api/punti/classifica` (primi 10 utenti per punti).
+- La pagina `http://localhost:8080/premi.html` mostra saldo, catalogo
+  con riscatto, propri riscatti, storico e classifica. Per riscattare
+  serve il login (`POST /api/auth/login`) con un utente registrato.
 
 ## Tecnologie
 
