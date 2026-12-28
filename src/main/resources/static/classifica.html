@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Classifica">
+<meta name="theme-color" content="#1c6b34">
+<title>Classifica — EcoCompanion</title>
+<link rel="stylesheet" href="/CSS/styles.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<script src="/js/app.js"></script>
+<script src="/js/classifica.js" defer></script>
+</head>
+<body>
+<main class="wrap" id="contenuto">
+<div id="messaggio" class="msg" role="status" aria-live="polite" hidden></div>
+
+<h1>Classifica</h1>
+<p>Chi guadagna più punti riducendo il proprio impatto. La tua posizione è evidenziata.</p>
+<div id="podio" class="podium"></div>
+<div id="classifica" class="card table-wrap"></div>
+<div class="pagination">
+  <button class="btn secondary small" id="pag-prev" type="button">Precedente</button>
+  <span id="pag-info" aria-live="polite"></span>
+  <button class="btn secondary small" id="pag-next" type="button">Successiva</button>
+</div>
+
+</main>
+</body>
+</html>

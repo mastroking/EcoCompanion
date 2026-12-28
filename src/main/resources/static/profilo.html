@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Profilo">
+<meta name="theme-color" content="#1c6b34">
+<title>Profilo — EcoCompanion</title>
+<link rel="stylesheet" href="/CSS/styles.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<script src="/js/app.js"></script>
+<script src="/js/profilo.js" defer></script>
+</head>
+<body>
+<main class="wrap" id="contenuto">
+<div id="messaggio" class="msg" role="status" aria-live="polite" hidden></div>
+
+<h1>Il tuo profilo</h1>
+<div id="profilo-box"></div>
+<section aria-labelledby="dati-titolo" class="card" style="margin-top:1rem">
+  <h2 id="dati-titolo">I tuoi dati</h2>
+  <form id="profilo-form">
+    <div class="form-grid">
+      <div class="field"><label for="p-nome">Nome</label><input id="p-nome" autocomplete="given-name"></div>
+      <div class="field"><label for="p-cognome">Cognome</label><input id="p-cognome" autocomplete="family-name"></div>
+      <div class="field"><label for="p-email">Email</label><input id="p-email" type="email" autocomplete="email"></div>
+      <div class="field"><label for="p-avatar">URL avatar</label><input id="p-avatar" type="url" placeholder="https://…"></div>
+    </div>
+    <div class="field check"><input id="p-feed" type="checkbox">
+      <label for="p-feed">Mostra le mie attività nel feed della community (opt-in)</label></div>
+    <div class="field check"><input id="p-notifiche" type="checkbox">
+      <label for="p-notifiche">Avvisami per obiettivi e premi in scadenza</label></div>
+    <button class="btn" type="submit">Salva le modifiche</button>
+  </form>
+</section>
+<section aria-labelledby="storico-titolo"><h2 id="storico-titolo">Storico punti</h2>
+  <div id="storico" class="card"></div>
+  <div class="pagination">
+    <button class="btn secondary small" id="storico-prev" type="button">Precedente</button>
+    <span id="storico-info" aria-live="polite"></span>
+    <button class="btn secondary small" id="storico-next" type="button">Successiva</button>
+  </div></section>
+<section aria-labelledby="riscatti-titolo"><h2 id="riscatti-titolo">I miei riscatti</h2>
+  <div id="riscatti" class="grid"></div></section>
+<section aria-labelledby="badge-titolo"><h2 id="badge-titolo">I tuoi badge</h2>
+  <div id="badge" class="grid"></div></section>
+<section aria-labelledby="inviti-titolo" class="card"><h2 id="inviti-titolo">Invita un amico</h2>
+  <div id="inviti"></div></section>
+<section aria-labelledby="condividi-titolo" class="card" style="margin-top:1rem">
+  <h2 id="condividi-titolo">Condividi il tuo risultato</h2>
+  <p id="condivisione-testo" class="muted">Caricamento…</p>
+  <p>
+    <button class="btn secondary small" id="condividi-copia" type="button">Copia il testo</button>
+    <a class="btn secondary small" id="condividi-wa" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn secondary small" id="condividi-x" target="_blank" rel="noopener">X</a>
+    <a class="btn secondary small" id="condividi-tg" target="_blank" rel="noopener">Telegram</a>
+  </p></section>
+
+</main>
+</body>
+</html>

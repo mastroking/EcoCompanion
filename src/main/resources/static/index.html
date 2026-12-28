@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="EcoCompanion: punti ecologici scambiabili con premi reali">
+<meta name="theme-color" content="#1c6b34">
+<title>Home — EcoCompanion</title>
+<link rel="stylesheet" href="/CSS/styles.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<script src="/js/app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+<script src="/js/charts.js" defer></script>
+<script src="/js/index.js" defer></script>
+</head>
+<body>
+<main class="wrap" id="contenuto">
+<div id="messaggio" class="msg" role="status" aria-live="polite" hidden></div>
+
+<section class="hero">
+  <h1>Riduci l'inquinamento, guadagna punti, riscatta premi veri.</h1>
+  <p>EcoCompanion misura come migliorano le tue emissioni di CO₂, i consumi di energia
+     e i rifiuti prodotti: ogni miglioramento vale punti, da scambiare con premi reali
+     dei nostri partner o da donare a cause ambientali.</p>
+  <p><a class="btn" href="/Register.html">Registrati gratis</a>
+     <a class="btn secondary" href="/premi.html">Vedi i premi</a></p>
+</section>
+<section aria-labelledby="tuo-saldo"><h2 id="tuo-saldo">Il tuo saldo</h2>
+  <div id="saldo-box" class="grid"></div></section>
+<section aria-labelledby="andamento"><h2 id="andamento">Andamento dei tuoi punti</h2>
+  <div class="card"><canvas id="chart-punti" class="chart" role="img"
+    aria-label="Grafico dell'andamento dei punti nel tempo"></canvas>
+  <p class="muted small" id="chart-nota"></p></div></section>
+<section aria-labelledby="evidenza"><h2 id="evidenza">Premi in evidenza</h2>
+  <div id="premi-evidenza" class="grid"></div></section>
+<section aria-labelledby="top"><h2 id="top">I primi in classifica</h2>
+  <div id="top-classifica" class="card"></div>
+  <p><a href="/classifica.html">Classifica completa</a></p></section>
+
+</main>
+</body>
+</html>

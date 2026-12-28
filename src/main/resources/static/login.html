@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Accedi">
+<meta name="theme-color" content="#1c6b34">
+<title>Accedi — EcoCompanion</title>
+<link rel="stylesheet" href="/CSS/styles.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<script src="/js/app.js"></script>
+<script src="/js/login.js" defer></script>
+</head>
+<body>
+<main class="wrap" id="contenuto">
+<div id="messaggio" class="msg" role="status" aria-live="polite" hidden></div>
+
+<div class="card auth-box">
+  <h1>Accedi</h1>
+  <form id="login-form" novalidate>
+    <div class="field"><label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" required></div>
+    <div class="field"><label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required></div>
+    <button class="btn" type="submit" style="width:100%">Accedi</button>
+  </form>
+  <p><button type="button" class="icon-btn" id="mostra-recupero">Password dimenticata?</button>
+     Non hai un account? <a href="/Register.html">Registrati</a></p>
+  <form id="recupero-form" hidden>
+    <h2>Recupera la password</h2>
+    <div class="field"><label for="email-recupero">Email dell'account</label>
+      <input id="email-recupero" type="email" autocomplete="email" required>
+      <p class="hint">Ti invieremo un link per impostare una nuova password.</p></div>
+    <button class="btn secondary" type="submit">Invia il link di recupero</button>
+  </form>
+  <form id="reset-form" hidden>
+    <h2>Imposta una nuova password</h2>
+    <div class="field"><label for="nuova-password">Nuova password</label>
+      <input id="nuova-password" type="password" autocomplete="new-password" minlength="8" required>
+      <p class="hint">Minimo 8 caratteri.</p></div>
+    <div class="field"><label for="nuova-password-2">Ripeti la nuova password</label>
+      <input id="nuova-password-2" type="password" autocomplete="new-password" required></div>
+    <button class="btn" type="submit">Salva la nuova password</button>
+    <p><button type="button" class="icon-btn" id="verifica-email">Verifica invece la mia email con questo link</button></p>
+  </form>
+</div>
+
+</main>
+</body>
+</html>

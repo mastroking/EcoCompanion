@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Partner">
+<meta name="theme-color" content="#1c6b34">
+<title>Partner — EcoCompanion</title>
+<link rel="stylesheet" href="/CSS/styles.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<script src="/js/app.js"></script>
+<script src="/js/partner.js" defer></script>
+</head>
+<body>
+<main class="wrap" id="contenuto">
+<div id="messaggio" class="msg" role="status" aria-live="polite" hidden></div>
+
+<h1>I partner di EcoCompanion</h1>
+<p>Aziende e realtà locali che offrono premi reali in cambio dei tuoi punti ecologici.</p>
+<div id="partner" class="grid"></div>
+<section aria-labelledby="premi-partner-titolo"><h2 id="premi-partner-titolo">Premi dei partner</h2>
+  <div class="toolbar">
+    <div class="field"><label for="filtro-partner">Partner</label>
+      <select id="filtro-partner"><option value="">Tutti</option></select></div>
+  </div>
+  <div id="premi" class="grid"></div></section>
+
+</main>
+</body>
+</html>

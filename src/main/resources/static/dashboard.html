@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Dashboard">
+<meta name="theme-color" content="#1c6b34">
+<title>Dashboard — EcoCompanion</title>
+<link rel="stylesheet" href="/CSS/styles.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<script src="/js/app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+<script src="/js/charts.js" defer></script>
+<script src="/js/main.js" defer></script>
+<script src="/js/dashboard.js" defer></script>
+</head>
+<body>
+<main class="wrap" id="contenuto">
+<div id="messaggio" class="msg" role="status" aria-live="polite" hidden></div>
+
+<h1>Dashboard</h1>
+<div id="saldo-box" class="grid"></div>
+<section aria-labelledby="grafici-titolo"><h2 id="grafici-titolo">Andamento</h2>
+  <div class="grid-2">
+    <div class="card"><h3>Punti</h3><canvas id="chart-punti" class="chart" role="img"
+      aria-label="Grafico andamento punti"></canvas></div>
+    <div class="card"><h3>CO₂, energia e rifiuti</h3><canvas id="chart-pollution" class="chart"
+      role="img" aria-label="Grafico andamento CO2 energia rifiuti"></canvas></div>
+  </div></section>
+<section aria-labelledby="obiettivi-titolo"><h2 id="obiettivi-titolo">Obiettivi</h2>
+  <div id="obiettivi" class="grid"></div></section>
+<section aria-labelledby="confronto-titolo" class="card"><h2 id="confronto-titolo">Tu e la media</h2>
+  <div id="confronto">Caricamento…</div></section>
+<div class="grid-2" style="margin-top:1rem">
+<section aria-labelledby="rilevamento-titolo" class="card">
+  <h2 id="rilevamento-titolo">Registra un rilevamento</h2>
+  <form id="data-form">
+    <div class="field"><label for="co2">Emissioni CO₂ (kg)</label>
+      <input id="co2" type="number" min="0" step="any" required></div>
+    <div class="field"><label for="energy">Consumo energia (kWh)</label>
+      <input id="energy" type="number" min="0" step="any" required></div>
+    <div class="field"><label for="waste">Rifiuti prodotti (kg)</label>
+      <input id="waste" type="number" min="0" step="any" required></div>
+    <button class="btn" type="submit">Salva il rilevamento</button>
+    <p class="hint">Se migliori rispetto al rilevamento precedente guadagni punti.</p>
+  </form>
+  <h3>Importa da CSV</h3>
+  <form id="csv-form">
+    <div class="field"><label for="csv-file">File CSV dei consumi</label>
+      <input id="csv-file" type="file" accept=".csv,text/csv" required>
+      <p class="hint">Colonne attese: data, CO₂, energia, rifiuti.</p></div>
+    <button class="btn secondary" type="submit">Importa il CSV</button>
+  </form>
+</section>
+<section aria-labelledby="calc-titolo" class="card">
+  <h2 id="calc-titolo">Calcolatore impronta</h2>
+  <form id="calc-form">
+    <div class="field"><label for="calc-km">Chilometri percorsi</label>
+      <input id="calc-km" type="number" min="0" step="any" value="0"></div>
+    <div class="field"><label for="calc-kwh">Energia consumata (kWh)</label>
+      <input id="calc-kwh" type="number" min="0" step="any" value="0"></div>
+    <div class="field"><label for="calc-rifiuti">Rifiuti prodotti (kg)</label>
+      <input id="calc-rifiuti" type="number" min="0" step="any" value="0"></div>
+    <button class="btn secondary" type="submit">Stima la CO₂</button>
+  </form>
+  <p id="calc-risultato" aria-live="polite"></p>
+  <h3>Meteo e qualità dell'aria vicino a te</h3>
+  <form id="meteo-form">
+    <div class="form-grid">
+      <div class="field"><label for="lat">Latitudine</label>
+        <input id="lat" type="number" step="any" required></div>
+      <div class="field"><label for="lon">Longitudine</label>
+        <input id="lon" type="number" step="any" required></div>
+    </div>
+    <button class="btn secondary" type="submit">Mostra il contesto locale</button>
+    <button class="btn secondary" type="button" id="geo-btn">Usa la mia posizione</button>
+  </form>
+  <div id="meteo-risultato" aria-live="polite"></div>
+</section>
+</div>
+<section aria-labelledby="rilevamenti-titolo"><h2 id="rilevamenti-titolo">I tuoi rilevamenti</h2>
+  <div id="statistiche" class="card" style="margin-bottom:1rem"></div>
+  <div id="rilevamenti" class="card table-wrap"></div></section>
+
+</main>
+</body>
+</html>
