@@ -5,9 +5,30 @@
         "source": "github",
         "repo": "tt-a1i/archify"
       }
+    },
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    },
+    "anthropic-agent-skills": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/skills"
+      }
+    },
+    "understand-anything": {
+      "source": {
+        "source": "github",
+        "repo": "KnowifyLab/Understand-Anything"
+      }
     }
   },
   "enabledPlugins": {
-    "archify@archify": true
+    "archify@archify": true,
+    "superpowers@claude-plugins-official": true,
+    "document-skills@anthropic-agent-skills": true,
+    "understand-anything@understand-anything": true
   }
 }
